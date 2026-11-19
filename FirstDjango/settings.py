@@ -51,6 +51,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'corsheaders.middleware.CorsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'FirstDjango.urls'
@@ -78,8 +79,16 @@ WSGI_APPLICATION = 'FirstDjango.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # 'ENGINE': 'django.db.backends.sqlite3',
+        # 'NAME': BASE_DIR / 'db.sqlite3',
+
+        # For MySQL
+         'ENGINE': 'django.db.backends.mysql',
+         'NAME': 'django_api',
+         'USER': 'root',
+         'PASSWORD': 'admin',
+         'HOST': 'localhost',
+         'PORT': '3306', # Default MySQL port
     }
 }
 
