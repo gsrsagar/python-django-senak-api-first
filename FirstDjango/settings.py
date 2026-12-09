@@ -38,7 +38,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'blog',
+    'accounts',
+    'courses',
     'rest_framework',
+    'drf_spectacular',
     'corsheaders'
 ]
 
@@ -72,6 +75,31 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'FirstDjango.wsgi.application'
+
+AUTH_USER_MODEL = 'accounts.User'
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'accounts.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Senak 360 API',
+    'DESCRIPTION': 'OAuth2 JWT Authentication & Courses RBAC API',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+}
+
+JWT_AUTH = {
+    'ACCESS_TOKEN_LIFETIME_MINUTES': 15,
+    'REFRESH_TOKEN_LIFETIME_DAYS': 7,
+    'ALGORITHM': 'HS256',
+}
 
 
 # Database
