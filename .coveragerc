@@ -1,0 +1,10 @@
+[run]
+source = accounts,courses,blog
+omit =
+    */migrations/*
+    */tests.py
+    */__init__.py
+
+[report]
+show_missing = True
+skip_empty = True

@@ -20,6 +20,8 @@ class CourseListCreateView(APIView):
         serializer = CourseSerializer(courses, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
+   
+
     @extend_schema(request=CourseSerializer, responses=CourseSerializer)
     def post(self, request):
         serializer = CourseSerializer(data=request.data)

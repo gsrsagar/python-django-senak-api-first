@@ -68,6 +68,33 @@ class CourseRBACTests(APITestCase):
         self.assertEqual(patch_res.status_code, status.HTTP_200_OK)
         self.assertEqual(patch_res.data['price'], '129.00')
 
+        # Put (full update)
+        put_res = self.client.put(
+            detail_url,
+            {'course_name': 'Django API Pro', 'price': '199.00', 'duration': '10 weeks'},
+            format='json',
+        )
+        self.assertEqual(put_res.status_code, status.HTTP_200_OK)
+        self.assertEqual(put_res.data['course_name'], 'Django API Pro')
+
+        # Model __str__ & Service error/interface coverage
+        from courses.models import Course
+        from courses.services import CourseService, CourseServiceInterface
+
+        course_obj = Course.objects.get(id=course_id)
+        self.assertIn('Django API Pro', str(course_obj))
+
+        service = CourseService()
+        with self.assertRaises(ValueError):
+            service.update_course(course_id, {'course_name': 'Only Name'}, partial=False)
+
+        # Cover abstract interface methods
+        self.assertIsNone(CourseServiceInterface.list_courses(service))
+        self.assertIsNone(CourseServiceInterface.get_course(service, course_id))
+        self.assertIsNone(CourseServiceInterface.create_course(service, {}))
+        self.assertIsNone(CourseServiceInterface.update_course(service, course_id, {}))
+        self.assertIsNone(CourseServiceInterface.delete_course(service, course_id))
+
         # Delete
         del_res = self.client.delete(detail_url)
         self.assertEqual(del_res.status_code, status.HTTP_204_NO_CONTENT)
